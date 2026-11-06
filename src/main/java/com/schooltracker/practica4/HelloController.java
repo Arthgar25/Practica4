@@ -1,14 +1,30 @@
 package com.schooltracker.practica4;
 
-import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import com.schooltracker.practica4.Model.JuegoEightOff;
+import com.schooltracker.practica4.Model.Tablero;
+import com.schooltracker.practica4.View.MainScreen;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 public class HelloController {
-    @FXML
-    private Label welcomeText;
+    private MainScreen mainScreenView;
+    private JuegoEightOff juegoEightOff;
 
-    @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
+    public HelloController(MainScreen mainScreenView, JuegoEightOff juegoEightOff) {
+        this.mainScreenView = mainScreenView;
+        this.juegoEightOff = juegoEightOff;
+
+        // Opcional: Aquí el controlador puede conectar acciones de la vista con la lógica del juego
+    }
+
+    public void iniciarInterfaz(Stage primaryStage){
+        Scene scene = new Scene(mainScreenView, 1024, 768);
+        primaryStage.setTitle("Eight Off - Práctica 4");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    public Tablero getTableroModel() {
+        return juegoEightOff.getTablero();
     }
 }
