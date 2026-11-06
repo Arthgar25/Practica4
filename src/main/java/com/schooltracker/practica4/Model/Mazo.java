@@ -1,49 +1,39 @@
 package com.schooltracker.practica4.Model;
 
-import java.util.ArrayList;
-import java.util.Collections;
-
 public class Mazo {
-    private ArrayList<CartaInglesa> cartas = new ArrayList<>();
+    private ListaDobleCircular cartas;
 
     public Mazo() {
-        llenar(); // crea todas las cartas, excluyendo Jokers
-        mezclar();
+        this.cartas = new ListaDobleCircular();
+        llenar();
+        // Nota: Para mezclar en una lista doble circular,
+        // puedes implementar un método de mezcla interno o adaptar las cartas.
     }
 
-    /**
-     * Obtiene todas las cartas del mazo.
-     * @return
-     */
-    public ArrayList<CartaInglesa> getCartas() {
+    public ListaDobleCircular getCartas() {
         return cartas;
     }
 
     public CartaInglesa obtenerUnaCarta() {
-        if (cartas.size() > 0) {
-            return cartas.remove(0);
+        if (!cartas.estaVacia()) {
+            return (CartaInglesa) cartas.eliminar();
         }
         return null;
     }
-    private void mezclar() {
-        Collections.shuffle(cartas);
-    }
 
     private void llenar() {
-        for (int i = 2; i <=14 ; i++) {
+        // Llena las 52 cartas estándar (del 2 al 14 por cada palo)
+        for (int i = 2; i <= 14; i++) {
             for (Palo palo : Palo.values()) {
-                CartaInglesa c = new CartaInglesa(i,palo, palo.getColor());
-                cartas.add(c);
+                CartaInglesa c = new CartaInglesa(i, palo, palo.getColor());
+                cartas.insertar(c);
             }
         }
     }
 
-    public void ordenar() {
-        Collections.sort(cartas);
-    }
-
     @Override
-    public String toString() {
-        return cartas.toString();
+    public StringtoString() {
+        // Opcional: recorrer la lista doble circular para imprimir
+        return "Mazo de Cartas (Lista Doble Circular)";
     }
 }
