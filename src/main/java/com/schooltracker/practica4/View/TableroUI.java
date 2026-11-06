@@ -2,8 +2,11 @@ package com.schooltracker.practica4.View;
 
 import com.schooltracker.practica4.Model.CartaInglesa;
 import com.schooltracker.practica4.Model.ListaSimple;
-import com.schooltracker.practica4.Model.Nodo;
+import javafx.event.EventHandler;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 
 public class TableroUI extends Pane {
 
@@ -11,6 +14,9 @@ public class TableroUI extends Pane {
     private static final double CARD_WIDTH = 80;
     private static final double CARD_HEIGHT = 115;
     private static final double VERTICAL_OFFSET = 30;
+
+    private CartaUI cartaUITope;
+    private Pane espacioVacioTope;
 
     public TableroUI(ListaSimple listaCartas) {
         this.listaCartas = listaCartas;
@@ -25,23 +31,54 @@ public class TableroUI extends Pane {
         getChildren().clear();
 
         if (listaCartas == null || listaCartas.estaVacia()) {
+            Pane pane = new Pane();
+            pane.setPrefSize(CARD_WIDTH, CARD_HEIGHT);
+            pane.setLayoutX(5);
+            pane.setLayoutY(0);
+
+            Rectangle fondo = new Rectangle(CARD_WIDTH, CARD_HEIGHT);
+            fondo.setFill(Color.web("#09521c"));
+            fondo.setArcWidth(10);
+            fondo.setArcHeight(10);
+            fondo.setStroke(Color.web("#053610"));
+            fondo.setStrokeWidth(2);
+
+            pane.getChildren().add(fondo);
+            espacioVacioTope = pane;
+            cartaUITope = null;
+            getChildren().add(pane);
             return;
         }
 
-        int index = 0;
-
-        for (int i = 0; i < listaCartas.getTamano(); i++) {
+        espacioVacioTope = null;
+        int tamano = listaCartas.getTamano();
+        for (int i = 0; i < tamano; i++) {
             Object obj = listaCartas.obtener(i);
             if (obj instanceof CartaInglesa carta) {
                 carta.makeFaceUp();
                 CartaUI cartaUI = new CartaUI(carta);
 
                 cartaUI.setLayoutX(5);
-                cartaUI.setLayoutY(index * VERTICAL_OFFSET);
+                cartaUI.setLayoutY(i * VERTICAL_OFFSET);
+
+                if (i == tamano - 1) {
+                    cartaUITope = cartaUI;
+                }
 
                 getChildren().add(cartaUI);
-                index++;
             }
         }
+    }
+
+    public void setOnTopeClicked(EventHandler<? super MouseEvent> eventHandler) {
+        if (cartaUITope != null) {
+            cartaUITope.setOnCartaClicked(eventHandler);
+        } else if (espacioVacioTope != null) {
+            espacioVacioTope.setOnMouseClicked(eventHandler);
+        }
+    }
+
+    public CartaUI getCartaUITope() {
+        return cartaUITope;
     }
 }

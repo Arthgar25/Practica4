@@ -13,16 +13,7 @@ public class ListaSimple {
         return cabeza == null;
     }
 
-    // Inserta un elemento al frente (útil para pilas/tableaus)
-    public void insertarAlFrente(Object dato) {
-        Nodo nuevo = new Nodo(dato);
-        nuevo.setSiguiente(cabeza);
-        cabeza = nuevo;
-        tamano++;
-    }
-
-    // Inserta un elemento al final de la lista
-    public void insertarAlFinal(Object dato) {
+    public void agregar(Object dato) {
         Nodo nuevo = new Nodo(dato);
         if (estaVacia()) {
             cabeza = nuevo;
@@ -36,18 +27,33 @@ public class ListaSimple {
         tamano++;
     }
 
-    // Elimina y retorna el elemento del frente
-    public Object eliminarDelFrente() {
+    public void insertarAlFrente(Object dato) {
+        Nodo nuevo = new Nodo(dato);
+        nuevo.setSiguiente(cabeza);
+        cabeza = nuevo;
+        tamano++;
+    }
+
+    public Object eliminarUltimo() {
         if (estaVacia()) {
             return null;
         }
-        Object dato = cabeza.getDato();
-        cabeza = cabeza.getSiguiente();
+        if (cabeza.getSiguiente() == null) {
+            Object dato = cabeza.getDato();
+            cabeza = null;
+            tamano--;
+            return dato;
+        }
+        Nodo actual = cabeza;
+        while (actual.getSiguiente().getSiguiente() != null) {
+            actual = actual.getSiguiente();
+        }
+        Object dato = actual.getSiguiente().getDato();
+        actual.setSiguiente(null);
         tamano--;
         return dato;
     }
 
-    // Obtiene el elemento en una posición específica sin eliminarlo
     public Object obtener(int indice) {
         if (indice < 0 || indice >= tamano) {
             return null;
@@ -57,6 +63,11 @@ public class ListaSimple {
             actual = actual.getSiguiente();
         }
         return actual.getDato();
+    }
+
+    public void vaciar() {
+        cabeza = null;
+        tamano = 0;
     }
 
     public int getTamano() {
