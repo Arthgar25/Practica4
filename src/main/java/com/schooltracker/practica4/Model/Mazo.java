@@ -32,7 +32,7 @@ public class Mazo {
     }
 
     @Override
-    public StringtoString() {
+    public String toString() {
         // Opcional: recorrer la lista doble circular para imprimir
         return "Mazo de Cartas (Lista Doble Circular)";
     }
